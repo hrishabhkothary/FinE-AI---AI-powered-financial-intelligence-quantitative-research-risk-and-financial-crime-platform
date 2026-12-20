@@ -1,0 +1,10 @@
+{% macro card(id, title, sub='', chart=False, size='', cls='') -%}
+<section class="cardf {{ cls }}" id="{{ id }}-card" aria-labelledby="{{ id }}-title">
+  <div class="cardf-h">
+    <h2 id="{{ id }}-title">{{ title }}</h2>{% if sub %}<span class="sub">{{ sub }}</span>{% endif %}
+    <div class="actions" id="{{ id }}-actions">{% if chart %}<button class="btn btn-sm btn-outline-secondary" id="{{ id }}-tbl" type="button">Table</button>{% endif %}</div>
+  </div>
+  <div class="cardf-b" id="{{ id }}">{% if chart %}<div class="chart-box {{ size }}"><canvas id="{{ id }}-canvas" aria-label="{{ title }}"></canvas></div>{% endif %}{{ caller() if caller else '' }}</div>
+  <div id="{{ id }}-foot"></div>
+</section>
+{%- endmacro %}

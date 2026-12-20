@@ -1,0 +1,4226 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "FinE AI API",
+    "version": "1.0.0",
+    "description": "Internal REST API of the FinE AI platform. Responses use the envelope {\"data\": ..., \"meta\": ...}; errors use {\"error\": {\"code\", \"message\"}}."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "fine_session"
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/admin/audit": {
+      "get": {
+        "summary": "Audit trail (?action=&username=&outcome=).",
+        "operationId": "api.audit_log_get",
+        "parameters": [],
+        "tags": [
+          "admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "admin:manage",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/system": {
+      "get": {
+        "summary": "Versions, configuration flags (no secrets), ML availability and the role matrix.",
+        "operationId": "api.system_info_get",
+        "parameters": [],
+        "tags": [
+          "admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/users": {
+      "get": {
+        "summary": "All users.",
+        "operationId": "api.users_get",
+        "parameters": [],
+        "tags": [
+          "admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "admin:manage",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Create a user: {username, role, full_name, email, password?} (password generated if omitted).",
+        "operationId": "api.create_user_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "admin:manage",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users/{uid}": {
+      "patch": {
+        "summary": "Change role, activate/deactivate or reset password: {role, active, reset_password}.",
+        "operationId": "api.update_user_patch",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "admin"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "admin:manage",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/aml/alerts": {
+      "get": {
+        "summary": "AML alerts (?status=&priority=&rule=&customer_id=).",
+        "operationId": "api.aml_alerts_get",
+        "parameters": [],
+        "tags": [
+          "aml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/aml/alerts/{aid}": {
+      "get": {
+        "summary": "AML alert with evidence and transactions.",
+        "operationId": "api.aml_alert_get",
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "aml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Update AML alert: {status, note, assigned_to}.",
+        "operationId": "api.aml_alert_update_patch",
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "aml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/aml/config": {
+      "get": {
+        "summary": "AML rule configuration (thresholds, windows, high-risk jurisdictions).",
+        "operationId": "api.aml_config_get",
+        "parameters": [],
+        "tags": [
+          "aml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "Update AML rule parameters: {rule_key: {param: value}}.",
+        "operationId": "api.aml_config_set_put",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "aml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/aml/customers": {
+      "get": {
+        "summary": "Customer / entity risk list (?category=&q=).",
+        "operationId": "api.aml_customers_get",
+        "parameters": [],
+        "tags": [
+          "aml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/aml/customers/{cid}": {
+      "get": {
+        "summary": "Customer risk profile: components, accounts, activity, counterparties, alerts, cases, screening.",
+        "operationId": "api.aml_customer_get",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "aml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/aml/rescore": {
+      "post": {
+        "summary": "Recompute every customer's risk score.",
+        "operationId": "api.aml_rescore_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "aml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/aml/run": {
+      "post": {
+        "summary": "Run AML transaction monitoring on a dataset: {dataset}. Background task.",
+        "operationId": "api.aml_run_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "aml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/aml/stats": {
+      "get": {
+        "summary": "AML statistics by status, rule, priority and customer risk.",
+        "operationId": "api.aml_stats_get",
+        "parameters": [],
+        "tags": [
+          "aml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/backtests": {
+      "post": {
+        "summary": "Run and store a backtest: {strategy, symbols, parameters, start_date, end_date, initial_capital,",
+        "operationId": "api.run_backtest_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "backtests"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "research:run",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "description": "commission_bps, slippage_bps, stop_loss_pct, take_profit_pct, benchmark}."
+      },
+      "get": {
+        "summary": "Stored backtest runs (paginated).",
+        "operationId": "api.list_backtests_get",
+        "parameters": [],
+        "tags": [
+          "backtests"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/backtests/compare": {
+      "post": {
+        "summary": "Compare 2-6 runs: {ids: [..]}.",
+        "operationId": "api.compare_backtests_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "backtests"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backtests/{run_id}": {
+      "get": {
+        "summary": "Full backtest result: metrics, equity curve, trades, assumptions.",
+        "operationId": "api.get_backtest_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "backtests"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Delete a stored backtest.",
+        "operationId": "api.delete_backtest_delete",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "backtests"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "research:run",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases": {
+      "get": {
+        "summary": "Investigation cases (?status=&priority=&case_type=&assigned_to=).",
+        "operationId": "api.list_cases_get",
+        "parameters": [],
+        "tags": [
+          "cases"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "cases:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Create a case: {title, case_type, priority, customer_id, summary, assigned_to, due_date, links}.",
+        "operationId": "api.create_case_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "cases"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "cases:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/from-alert": {
+      "post": {
+        "summary": "Open a case from an alert: {alert_type: aml_alert|fraud_alert|screening_result, alert_id}.",
+        "operationId": "api.case_from_alert_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "cases"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "cases:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/stats": {
+      "get": {
+        "summary": "Case statistics and allowed statuses/decisions.",
+        "operationId": "api.case_stats_get",
+        "parameters": [],
+        "tags": [
+          "cases"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "cases:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/cases/{cid}": {
+      "get": {
+        "summary": "Case with notes, linked records and full event history.",
+        "operationId": "api.get_case_get",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "cases"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "cases:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Update status, priority, assignee, due date or summary.",
+        "operationId": "api.update_case_patch",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "cases"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "cases:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{cid}/decision": {
+      "post": {
+        "summary": "Record the decision and close: {decision, rationale}.",
+        "operationId": "api.case_decision_post",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "cases"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "cases:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{cid}/links": {
+      "post": {
+        "summary": "Attach a supporting record: {object_type, object_id, note}.",
+        "operationId": "api.case_link_post",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "cases"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "cases:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{cid}/notes": {
+      "post": {
+        "summary": "Add an investigation note: {body}.",
+        "operationId": "api.case_note_post",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "cases"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "cases:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies": {
+      "get": {
+        "summary": "Companies with SEC EDGAR fundamentals stored.",
+        "operationId": "api.companies_get",
+        "parameters": [],
+        "tags": [
+          "companies"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/companies/{ticker}/fundamentals": {
+      "get": {
+        "summary": "SEC XBRL fundamentals and derived ratios for a ticker.",
+        "operationId": "api.fundamentals_get",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "companies"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/copilot/chat": {
+      "post": {
+        "summary": "Ask the Copilot: {message, conversation_id}. Uses server-side Anthropic API calls and allowlisted tools.",
+        "operationId": "api.copilot_chat_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "copilot"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "copilot:use",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/copilot/conversations": {
+      "get": {
+        "summary": "The user's conversations.",
+        "operationId": "api.copilot_conversations_get",
+        "parameters": [],
+        "tags": [
+          "copilot"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "copilot:use",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/copilot/conversations/{cid}": {
+      "get": {
+        "summary": "Conversation with messages, tool calls, citations and usage.",
+        "operationId": "api.copilot_conversation_get",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "copilot"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "copilot:use",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Delete a conversation.",
+        "operationId": "api.copilot_delete_delete",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "copilot"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "copilot:use",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/copilot/status": {
+      "get": {
+        "summary": "Whether the Copilot is configured (never returns the key).",
+        "operationId": "api.copilot_status_get",
+        "parameters": [],
+        "tags": [
+          "copilot"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "copilot:use",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/credit/exposures": {
+      "get": {
+        "summary": "Scored credit exposures (paginated, optional ?grade=).",
+        "operationId": "api.credit_exposures_get",
+        "parameters": [],
+        "tags": [
+          "credit"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "risk:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/credit/summary": {
+      "get": {
+        "summary": "Credit portfolio: PD model, EAD, ECL by grade, largest expected losses.",
+        "operationId": "api.credit_summary_get",
+        "parameters": [],
+        "tags": [
+          "credit"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "risk:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/dashboard": {
+      "get": {
+        "summary": "Executive overview payload (markets, portfolio, risk, models, financial crime, data freshness).",
+        "operationId": "api.dashboard_get",
+        "parameters": [],
+        "tags": [
+          "dashboard"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/data/jobs": {
+      "get": {
+        "summary": "Ingestion job history (?source=).",
+        "operationId": "api.data_jobs_get",
+        "parameters": [],
+        "tags": [
+          "data"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "data:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/data/refresh/{kind}": {
+      "post": {
+        "summary": "Refresh / load data: market | macro | fundamentals | sanctions | german_credit | creditcard | synthetic_transactions.",
+        "operationId": "api.data_refresh_post",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "data"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "data:ingest",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data/sources": {
+      "get": {
+        "summary": "Data-source registry: provider, licence, nature, coverage, limitations, freshness, health.",
+        "operationId": "api.data_sources_get",
+        "parameters": [],
+        "tags": [
+          "data"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "data:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/data/sources/{key}/health": {
+      "post": {
+        "summary": "Run a live health check against one provider.",
+        "operationId": "api.data_health_post",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "data"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "data:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data/upload/prices": {
+      "post": {
+        "summary": "Upload an OHLCV CSV for a new user symbol (fields: file, symbol, name, asset_class).",
+        "operationId": "api.upload_prices_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "data"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "data:ingest",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data/upload/transactions": {
+      "post": {
+        "summary": "Upload a transactions CSV (multipart field 'file'; optional 'format': fine_standard|ibm_amlworld|paysim).",
+        "operationId": "api.upload_transactions_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "data"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "data:ingest",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fraud/alerts": {
+      "get": {
+        "summary": "Fraud alerts (?status=&priority=&dataset=&min_score=).",
+        "operationId": "api.fraud_alerts_get",
+        "parameters": [],
+        "tags": [
+          "fraud"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "fraud:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/fraud/alerts/{aid}": {
+      "get": {
+        "summary": "Alert detail with explanation and account history.",
+        "operationId": "api.fraud_alert_get",
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "fraud"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "fraud:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Update alert: {status, note, assigned_to}.",
+        "operationId": "api.fraud_alert_update_patch",
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "fraud"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "fraud:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fraud/config": {
+      "get": {
+        "summary": "Fraud rule thresholds, weights and alert threshold.",
+        "operationId": "api.fraud_config_get",
+        "parameters": [],
+        "tags": [
+          "fraud"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "fraud:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "Update fraud settings (partial object).",
+        "operationId": "api.fraud_config_set_put",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "fraud"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "fraud:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fraud/run": {
+      "post": {
+        "summary": "Run fraud detection: {dataset, use_model, days}. Background task.",
+        "operationId": "api.fraud_run_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "fraud"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "fraud:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fraud/stats": {
+      "get": {
+        "summary": "Alert counts, last run statistics and available datasets.",
+        "operationId": "api.fraud_stats_get",
+        "parameters": [],
+        "tags": [
+          "fraud"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "fraud:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "summary": "Liveness probe (no authentication; reveals no configuration).",
+        "operationId": "api.health_get",
+        "parameters": [],
+        "tags": [
+          "health"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/macro/highlights": {
+      "get": {
+        "summary": "Key macro indicators (yields, spread, CPI YoY, unemployment, FX, GDP growth).",
+        "operationId": "api.macro_highlights_get",
+        "parameters": [],
+        "tags": [
+          "macro"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/macro/series": {
+      "get": {
+        "summary": "Macro-economic series with latest value, date and source.",
+        "operationId": "api.macro_series_get",
+        "parameters": [],
+        "tags": [
+          "macro"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/macro/series/{code}": {
+      "get": {
+        "summary": "History of one macro series.",
+        "operationId": "api.macro_history_get",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "macro"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/market/assets": {
+      "get": {
+        "summary": "All instruments with latest price, changes, volatility, source and as-of date.",
+        "operationId": "api.assets_get",
+        "parameters": [],
+        "tags": [
+          "market"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/market/assets/{symbol}/history": {
+      "get": {
+        "summary": "Daily OHLCV history (split/dividend-adjusted by default).",
+        "operationId": "api.asset_history_get",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "market"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/market/correlation": {
+      "get": {
+        "summary": "Correlation matrix of daily returns: ?symbols=AAPL,VTI&lookback=252.",
+        "operationId": "api.correlation_get",
+        "parameters": [],
+        "tags": [
+          "market"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/market/factors": {
+      "get": {
+        "summary": "Cross-sectional factor snapshot (momentum, volatility, trend).",
+        "operationId": "api.factors_get",
+        "parameters": [],
+        "tags": [
+          "market"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/market/indicator-catalog": {
+      "get": {
+        "summary": "Supported technical indicators and default parameters.",
+        "operationId": "api.indicator_catalog_get",
+        "parameters": [],
+        "tags": [
+          "market"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/market/indicators": {
+      "post": {
+        "summary": "Compute indicators for a symbol: {symbol, indicators:[{name, ...params}], start, end}.",
+        "operationId": "api.indicators_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "market"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/market/signals": {
+      "get": {
+        "summary": "Technical signal scan across instruments (RSI, crosses, bands, volatility spikes).",
+        "operationId": "api.signals_get",
+        "parameters": [],
+        "tags": [
+          "market"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/market/volatility": {
+      "get": {
+        "summary": "Instruments with unusually high 20-day volatility versus their past year.",
+        "operationId": "api.unusual_vol_get",
+        "parameters": [],
+        "tags": [
+          "market"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "summary": "Current user, role and permissions.",
+        "operationId": "api.me_get",
+        "parameters": [],
+        "tags": [
+          "me"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ml/catalog": {
+      "get": {
+        "summary": "Tasks, algorithms (with availability), symbols, datasets and scikit-learn status.",
+        "operationId": "api.ml_catalog_get",
+        "parameters": [],
+        "tags": [
+          "ml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "ml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ml/models": {
+      "get": {
+        "summary": "Model registry (?task=&status=).",
+        "operationId": "api.ml_models_get",
+        "parameters": [],
+        "tags": [
+          "ml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "ml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ml/models/{mid}": {
+      "get": {
+        "summary": "Model card: metrics, baselines, walk-forward results, importance, limitations, predictions.",
+        "operationId": "api.ml_model_get",
+        "parameters": [
+          {
+            "name": "mid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "ml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "ml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Activate or archive a model version: {status}.",
+        "operationId": "api.ml_model_status_patch",
+        "parameters": [
+          {
+            "name": "mid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "ml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "ml:train",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ml/models/{mid}/drift": {
+      "get": {
+        "summary": "Feature drift (PSI) between the training window and recent data.",
+        "operationId": "api.ml_drift_get",
+        "parameters": [
+          {
+            "name": "mid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "ml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "ml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ml/models/{mid}/predict": {
+      "post": {
+        "summary": "Run a stored price model on the newest data and store the prediction.",
+        "operationId": "api.ml_predict_post",
+        "parameters": [
+          {
+            "name": "mid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "ml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "ml:train",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ml/monitoring/refresh": {
+      "post": {
+        "summary": "Fill realised outcomes for matured predictions and summarise live accuracy.",
+        "operationId": "api.ml_monitoring_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "ml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "ml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ml/predictions": {
+      "get": {
+        "summary": "Prediction history (?subject=).",
+        "operationId": "api.ml_predictions_get",
+        "parameters": [],
+        "tags": [
+          "ml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "ml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ml/train": {
+      "post": {
+        "summary": "Train a model: {task, algorithm, symbol | dataset, horizon, lgd, ccf}. Runs as a background task.",
+        "operationId": "api.ml_train_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "ml"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "ml:train",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/openapi.json": {
+      "get": {
+        "summary": "OpenAPI 3.0 description generated from the live route table.",
+        "operationId": "api.openapi_get",
+        "parameters": [],
+        "tags": [
+          "openapi.json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/optimize": {
+      "post": {
+        "summary": "Allocate across assets: {symbols, method, min_weight, max_weight, lookback, shrinkage, risk_free}.",
+        "operationId": "api.run_optimization_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "optimize"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "research:run",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/optimize/create-portfolio": {
+      "post": {
+        "summary": "Create a model portfolio from weights: {name, weights:{SYM: w}, capital}.",
+        "operationId": "api.create_from_weights_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "optimize"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "portfolio:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/portfolios": {
+      "get": {
+        "summary": "Portfolios visible to the user.",
+        "operationId": "api.portfolios_get",
+        "parameters": [],
+        "tags": [
+          "portfolios"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "portfolio:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Create a portfolio: {name, description, portfolio_type (model|paper), benchmark, initial_cash}.",
+        "operationId": "api.create_portfolio_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "portfolios"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "portfolio:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/portfolios/{pid}": {
+      "get": {
+        "summary": "Holdings, P&L, allocation and concentration.",
+        "operationId": "api.portfolio_snapshot_get",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "portfolios"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "portfolio:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Archive (soft-delete) a portfolio.",
+        "operationId": "api.archive_portfolio_delete",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "portfolios"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "portfolio:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/portfolios/{pid}/correlation": {
+      "get": {
+        "summary": "Correlation matrix of current holdings.",
+        "operationId": "api.portfolio_corr_get",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "portfolios"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "portfolio:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portfolios/{pid}/performance": {
+      "get": {
+        "summary": "Valuation history, time-weighted index, drawdown and benchmark comparison.",
+        "operationId": "api.portfolio_perf_get",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "portfolios"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "portfolio:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/portfolios/{pid}/trades": {
+      "get": {
+        "summary": "Trade blotter.",
+        "operationId": "api.portfolio_trades_get",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "portfolios"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "portfolio:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Record a trade or paper trade: {symbol, side, quantity, trade_date, price, fees, notes, paper}.",
+        "operationId": "api.add_trade_post",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "portfolios"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "portfolio:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "description": "Paper trades are simulated fills at the latest stored close - no real order is ever placed."
+      }
+    },
+    "/api/v1/portfolios/{pid}/trades/{tid}": {
+      "delete": {
+        "summary": "Delete a (non-paper) trade; holdings are re-derived and validated.",
+        "operationId": "api.delete_trade_delete",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "tid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "portfolios"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "portfolio:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports": {
+      "post": {
+        "summary": "Generate a report: {type, format, params}.",
+        "operationId": "api.create_report_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "reports"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "reports:generate",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Generated report artifacts.",
+        "operationId": "api.list_reports_get",
+        "parameters": [],
+        "tags": [
+          "reports"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reports/types": {
+      "get": {
+        "summary": "Report types, required permission and formats.",
+        "operationId": "api.report_types_get",
+        "parameters": [],
+        "tags": [
+          "reports"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reports/{aid}/download": {
+      "get": {
+        "summary": "Download a generated report file.",
+        "operationId": "api.download_report_get",
+        "parameters": [
+          {
+            "name": "aid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "reports"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/risk/reports": {
+      "get": {
+        "summary": "Stored risk reports (optionally ?portfolio_id=).",
+        "operationId": "api.list_risk_reports_get",
+        "parameters": [],
+        "tags": [
+          "risk"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "risk:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/risk/reports/{rid}": {
+      "get": {
+        "summary": "One stored risk report.",
+        "operationId": "api.get_risk_report_get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "risk"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "risk:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/risk/scenarios": {
+      "get": {
+        "summary": "Pre-defined stress scenarios and supported custom scenario types.",
+        "operationId": "api.scenarios_get",
+        "parameters": [],
+        "tags": [
+          "risk"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "risk:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/risk/{pid}/compute": {
+      "post": {
+        "summary": "VaR / ES (historical, parametric, Monte Carlo, bootstrap), contributions, betas, correlation.",
+        "operationId": "api.compute_risk_post",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "risk"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "risk:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/risk/{pid}/reports": {
+      "post": {
+        "summary": "Generate and store a full risk report (metrics, stress, recommendations).",
+        "operationId": "api.create_risk_report_post",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "risk"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "risk:run",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/risk/{pid}/stress": {
+      "post": {
+        "summary": "Run stress scenarios: {scenarios: [keys], custom: [{type, ...}]}.",
+        "operationId": "api.stress_post",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "risk"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "risk:run",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/screening/batch": {
+      "post": {
+        "summary": "Screen all customers against the loaded list. Background task.",
+        "operationId": "api.screening_batch_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "screening"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/screening/results": {
+      "get": {
+        "summary": "Screening results (?status=&disposition=).",
+        "operationId": "api.screening_results_get",
+        "parameters": [],
+        "tags": [
+          "screening"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/screening/results/{rid}": {
+      "patch": {
+        "summary": "Disposition a potential match: {disposition, note}.",
+        "operationId": "api.screening_disposition_patch",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "screening"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/screening/screen": {
+      "post": {
+        "summary": "Screen a name: {name, entity_type, customer_id, threshold}.",
+        "operationId": "api.screening_screen_post",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "screening"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:write",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/screening/status": {
+      "get": {
+        "summary": "Loaded watchlists, version, age and coverage gaps.",
+        "operationId": "api.screening_status_get",
+        "parameters": [],
+        "tags": [
+          "screening"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/screening/watchlist": {
+      "get": {
+        "summary": "Search the loaded OFAC SDN list (?q=).",
+        "operationId": "api.screening_watchlist_get",
+        "parameters": [],
+        "tags": [
+          "screening"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "aml:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/signals/latest": {
+      "get": {
+        "summary": "Current signal of reference strategies per instrument (no orders are placed).",
+        "operationId": "api.latest_signals_get",
+        "parameters": [],
+        "tags": [
+          "signals"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/strategies": {
+      "get": {
+        "summary": "Strategy catalogue with parameter specifications.",
+        "operationId": "api.strategies_get",
+        "parameters": [],
+        "tags": [
+          "strategies"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/tasks/{task_id}": {
+      "get": {
+        "summary": "Status/result of a background task (downloads, training, detection runs).",
+        "operationId": "api.task_status_get",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "tasks"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success: {\"data\": ..., \"meta\": ...}"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Missing permission"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        },
+        "x-required-permission": "market:read",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    }
+  }
+}

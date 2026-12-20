@@ -1,0 +1,4 @@
+external_id,timestamp,from_account,to_account,amount,currency,channel,merchant_category,counterparty_name,counterparty_country,origin_country,label,label_kind,description
+TX-0001,2026-11-02T09:15:00,ACC-100,ACC-200,1250.00,USD,wire,,Acme Supplies,US,US,0,,invoice 4411
+TX-0002,2026-11-02T10:02:00,ACC-100,,42.50,USD,card,grocery,Corner Market,US,US,0,,
+TX-0003,2026-11-03T02:41:00,ACC-300,,3999.99,USD,card,electronics,Online Store,RO,RO,1,fraud,example labelled row

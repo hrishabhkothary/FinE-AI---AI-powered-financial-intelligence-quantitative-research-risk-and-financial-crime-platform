@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import card %}
+{% block content %}
+<section class="cardf"><div class="cardf-h"><h2>Configure a backtest</h2><span class="sub" id="bt-desc"></span></div><div class="cardf-b">
+<form id="bt-form"><div class="form-grid"><div><label for="bt-strategy">Strategy</label><select id="bt-strategy" class="form-select form-select-sm" ></select></div><div id="bt-single"><label for="bt-symbol">Instrument</label><select id="bt-symbol" class="form-select form-select-sm"></select></div><div><label for="bt-start">Start date</label><input id="bt-start" type="date" value="" class="form-control form-control-sm" ></div><div><label for="bt-end">End date</label><input id="bt-end" type="date" value="" class="form-control form-control-sm" ></div><div><label for="bt-capital">Initial capital</label><input id="bt-capital" type="number" value="100000" class="form-control form-control-sm" min="100"></div><div><label for="bt-comm">Commission (bps / side)</label><input id="bt-comm" type="number" value="5" class="form-control form-control-sm" min="0" max="500" step="0.5"></div><div><label for="bt-slip">Slippage (bps / side)</label><input id="bt-slip" type="number" value="5" class="form-control form-control-sm" min="0" max="500" step="0.5"></div><div><label for="bt-sl">Stop-loss %</label><input id="bt-sl" type="number" value="" class="form-control form-control-sm" min="0" max="95" step="0.5" placeholder="none"></div><div><label for="bt-tp">Take-profit %</label><input id="bt-tp" type="number" value="" class="form-control form-control-sm" min="0" max="500" step="0.5" placeholder="none"></div><div><label for="bt-bench">Benchmark</label><select id="bt-bench" class="form-select form-select-sm" ></select></div></div>
+<div id="bt-multi" class="hidden mt-3"><div class="small-note mb-1">Universe (multi-factor rotation)</div><div class="check-list" id="bt-universe"></div></div>
+<div class="mt-3"><div class="small-note mb-1">Strategy parameters</div><div class="form-grid" id="bt-params"></div></div>
+<div class="mt-3"><button class="btn btn-primary btn-sm" id="bt-run" type="submit">Run backtest</button></div></form></div></section>
+<div id="bt-result" class="hidden"><div class="tiles" id="bt-kpis"></div>
+<div class="grid g-2-1">{{ card('eq', 'Equity curve', 'strategy (net of costs) vs benchmark', chart=True, size='lg') }}{{ card('btm', 'Metrics', 'strategy vs benchmark') }}</div>
+<div class="grid g2">{{ card('btdd', 'Drawdown', '', chart=True, size='sm') }}{{ card('btnotes', 'Assumptions, warnings and data provenance') }}</div>
+{{ card('trades', 'Trades', 'closed round trips and positions open at the end') }}</div>
+{{ card('runs', 'Backtest history', 'tick 2-6 runs to compare them') }}
+<div id="cmp-wrap" class="hidden">{{ card('cmp', 'Comparison', 'equity rebased to 100', chart=True, size='lg') }}{{ card('cmptbl', 'Comparison metrics') }}</div>
+{% endblock %}

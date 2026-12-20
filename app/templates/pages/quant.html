@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_macros.html" import card %}
+{% block content %}
+<section class="cardf"><div class="cardf-h"><h2>Indicator lab</h2><span class="sub">Every indicator is causal: the value on a date uses data up to that date only</span></div>
+<div class="cardf-b"><form id="ind-form"><div class="form-grid"><div><label for="ind-sym">Instrument</label><select id="ind-sym" class="form-select form-select-sm" ></select></div><div><label for="ind-start">From</label><input id="ind-start" type="date" value="" class="form-control form-control-sm" ></div><div><label for="ind-fast">Fast MA window</label><input id="ind-fast" type="number" value="50" class="form-control form-control-sm" min="2" max="400"></div><div><label for="ind-slow">Slow MA window</label><input id="ind-slow" type="number" value="200" class="form-control form-control-sm" min="2" max="400"></div><div><label for="ind-bb">Bollinger window</label><input id="ind-bb" type="number" value="20" class="form-control form-control-sm" min="5" max="250"></div><div><label for="ind-rsi">RSI period</label><input id="ind-rsi" type="number" value="14" class="form-control form-control-sm" min="2" max="100"></div><div><button class="btn btn-primary btn-sm" type="submit" id="ind-run">Compute</button></div></div>
+<div id="ind-unavail" class="mt-2"></div></form></div></section>
+{{ card('ipx', 'Price with moving averages and Bollinger Bands', '', chart=True, size='lg') }}
+<div class="grid g2">{{ card('rsi', 'RSI', '30 / 70 reference levels', chart=True, size='sm') }}{{ card('macd', 'MACD histogram', '12 / 26 / 9', chart=True, size='sm') }}</div>
+<div class="grid g2">{{ card('hv', 'Volatility', 'annualised 20-day historical volatility', chart=True, size='sm') }}{{ card('mom', 'Momentum', '63-day momentum', chart=True, size='sm') }}</div>
+{{ card('scan', 'Signal scanner', 'technical conditions as of each instrument latest close') }}
+{{ card('factors', 'Factor snapshot', 'cross-sectional z-scores; composite = momentum z - 0.5 x volatility z') }}
+{% endblock %}

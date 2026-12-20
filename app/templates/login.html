@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in &middot; FinE AI</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/fine.css') }}">
+</head>
+<body>
+<div class="login-wrap">
+  <section class="login-art">
+    <div class="brand" style="border:0;padding:0"><div class="brand-mark">Fi</div><div><div class="brand-name">FinE AI</div><div class="brand-sub">Financial intelligence platform</div></div></div>
+    <h1>Quantitative research, risk and financial-crime intelligence in one platform.</h1>
+    <p>An integrated research and decision-support environment built on documented public data sources, transparent models and auditable workflows.</p>
+    <ul>
+      <li>Market intelligence, quant research and event-driven backtesting</li>
+      <li>Portfolio analytics, optimisation, VaR / Expected Shortfall and stress testing</li>
+      <li>Predictive models with time-aware validation and a model registry</li>
+      <li>Fraud detection, AML monitoring, sanctions screening and case management</li>
+      <li>An AI Copilot grounded in platform data (Anthropic API)</li>
+    </ul>
+    <p class="mt-auto" style="font-size:12px">Research and decision-support only. No real trades are executed and alerts are not findings of wrongdoing.</p>
+  </section>
+  <section class="login-panel">
+    <div class="login-box">
+      <h2 style="font-size:20px;font-weight:700">Sign in</h2>
+      <p class="muted" style="font-size:12.5px">Local demo accounts are listed in <span class="mono">instance\DEMO_CREDENTIALS.txt</span> after setup.</p>
+      {% with messages = get_flashed_messages(with_categories=true) %}{% for cat, msg in messages %}
+      <div class="notice {% if cat == 'danger' %}danger{% endif %}" role="alert">{{ msg }}</div>{% endfor %}{% endwith %}
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="mb-3"><label class="form-label" for="username">Username</label>
+          {{ form.username(class="form-control", id="username", autocomplete="username", autofocus=true) }}</div>
+        <div class="mb-3"><label class="form-label" for="password">Password</label>
+          {{ form.password(class="form-control", id="password", autocomplete="current-password") }}</div>
+        <div class="form-check mb-3">{{ form.remember(class="form-check-input", id="remember") }}<label class="form-check-label" for="remember" style="font-size:12.5px">Keep me signed in on this device</label></div>
+        <button class="btn btn-primary w-100" type="submit">Sign in</button>
+      </form>
+    </div>
+  </section>
+</div>
+</body>
+</html>

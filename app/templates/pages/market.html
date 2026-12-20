@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% from "_macros.html" import card %}
+{% block content %}
+{{ card('assets', 'Instruments', 'click a row to analyse it') }}
+<div class="grid g-2-1">{{ card('px', 'Price history', 'split/dividend-adjusted close', chart=True, size='lg') }}{{ card('details', 'Instrument details') }}</div>
+{{ card('vol', 'Volume', 'units traded (where the provider supplies volume)', chart=True, size='sm') }}
+<div class="grid g-2-1">{{ card('macro', 'Macro-economic series', '', chart=True) }}{{ card('macrotiles', 'Latest readings') }}</div>
+<div class="grid g-2-1">{{ card('company', 'Company fundamentals', 'SEC EDGAR XBRL company facts') }}{{ card('qrev', 'Quarterly revenue', 'SEC frames', chart=True, size='sm') }}</div>
+{{ card('corr', 'Correlation of daily returns', 'investable instruments, last 252 observations') }}
+{% endblock %}

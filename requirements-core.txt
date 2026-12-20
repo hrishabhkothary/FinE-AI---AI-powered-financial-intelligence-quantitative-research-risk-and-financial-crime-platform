@@ -1,0 +1,68 @@
+# =====================================================================
+# FinE AI - CORE runtime dependencies (required)
+# Verified on: Windows 11 (10.0.26300), CPython 3.14.6 (64-bit), 2026-12-18
+# Every package below was installed from a pre-built wheel (no compiler
+# needed), imported, and exercised by the FinE AI test-suite.
+#
+# Install (inside the project virtual environment):
+#   python -m pip install --only-binary=:all: -r requirements-core.txt
+#
+# The core platform (dashboards, quant engine, backtesting, portfolio,
+# risk, fraud/AML rules, case management, reports) runs with ONLY these
+# packages. NumPy/pandas/scikit-learn are optional (requirements-ml.txt).
+# =====================================================================
+
+# --- Web framework (Flask + WSGI toolkit) ---
+Flask==3.1.3
+Werkzeug==3.1.9
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+itsdangerous==2.2.0
+click==8.5.1
+blinker==1.9.0
+colorama==0.4.6
+
+# --- Database ORM + migrations ---
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.1.10
+Flask-Migrate==4.1.0
+alembic==1.20.1
+Mako==1.4.3
+
+# --- Authentication, sessions, CSRF ---
+Flask-Login==0.6.3
+Flask-WTF==1.3.0
+WTForms==3.3.2
+
+# --- Configuration + Windows-compatible WSGI server ---
+python-dotenv==1.2.4
+waitress==3.0.2
+
+# --- HTTP client for data-provider adapters ---
+requests==2.34.2
+urllib3==2.8.1
+idna==3.22
+certifi==2026.11.20
+charset-normalizer==3.5.3
+
+# --- PDF report generation ---
+reportlab==5.1.3
+pillow==13.0.0
+
+# --- Anthropic AI Copilot (official SDK) and its dependencies ---
+anthropic==2.22.0
+anyio==4.16.0
+sniffio==1.3.1
+httpx2==2.18.1
+httpcore2==2.18.1
+h11==0.16.0
+truststore==0.10.5
+jiter==0.21.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+annotated-types==0.8.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+docstring_parser==0.18.0
+opentelemetry-api==1.46.2
+packaging==26.4

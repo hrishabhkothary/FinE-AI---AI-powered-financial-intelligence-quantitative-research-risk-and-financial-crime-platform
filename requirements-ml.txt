@@ -1,0 +1,25 @@
+# =====================================================================
+# FinE AI - OPTIONAL machine-learning dependencies
+# Verified on: Windows 11, CPython 3.14.6 (64-bit), 2026-12-18
+# (pre-built wheels; OpenBLAS / OpenMP DLLs loaded successfully)
+#
+# Install (after requirements-core.txt):
+#   python -m pip install --only-binary=:all: -r requirements-ml.txt
+#
+# If these cannot be installed or are blocked by Windows security policy,
+# FinE AI keeps working: it switches to its built-in pure-Python models
+# (ridge / logistic regression, k-means, robust z-score anomaly detection)
+# and labels the backend on every model card. Random Forest, Gradient
+# Boosting and Isolation Forest require this file.
+#
+# Evaluated but deliberately NOT included (verified compatible, unused):
+#   pandas 3.1.2, statsmodels 0.15.0 - the analytics engines are pure
+#   Python by design, so these would add ~60 MB without adding a feature.
+# =====================================================================
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+joblib==1.6.0
+threadpoolctl==3.8.0
+narwhals==2.31.0
+cloudpickle==3.1.3

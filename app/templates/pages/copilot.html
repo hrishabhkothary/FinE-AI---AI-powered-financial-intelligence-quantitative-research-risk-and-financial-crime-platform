@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_macros.html" import card %}
+{% block content %}
+<div id="status"></div>
+<div class="grid" style="grid-template-columns: 260px minmax(0,1fr)"><section class="cardf"><div class="cardf-h"><h2>Conversations</h2><div class="actions"><button class="btn btn-sm btn-outline-primary" id="new-conv" type="button">New</button></div></div><div class="cardf-b tight" id="convs"></div></section>
+<section class="cardf chat"><div class="chat-log" id="log" aria-live="polite"></div><div class="suggest" id="suggest"></div>
+<form class="chat-input" id="chat-form"><textarea id="msg" rows="2" class="form-control" maxlength="4000" placeholder="Ask about markets, portfolios, risk, backtests, models, fraud/AML alerts, cases or methodology..." aria-label="Message"></textarea><button class="btn btn-primary" type="submit" id="send">Send</button></form></section></div>
+{% endblock %}

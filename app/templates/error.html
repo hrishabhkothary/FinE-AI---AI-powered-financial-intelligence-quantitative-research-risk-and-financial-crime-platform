@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>{{ code }} &middot; FinE AI</title>
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/fine.css') }}"></head>
+<body style="display:grid;place-items:center;min-height:100vh">
+  <div class="cardf" style="max-width:520px;width:92%">
+    <div class="cardf-h"><h2>{{ code }} &middot; {% if code == 403 %}Access denied{% elif code == 404 %}Not found{% else %}Something went wrong{% endif %}</h2></div>
+    <div class="cardf-b"><p>{{ message }}</p>
+      {% if code == 403 %}<p class="muted">Your role does not include the permission required for this page. Ask an administrator if you need access.</p>{% endif %}
+      <a class="btn btn-primary btn-sm" href="{{ url_for('pages.executive') }}">Back to the Executive Overview</a></div>
+  </div>
+</body>
+</html>

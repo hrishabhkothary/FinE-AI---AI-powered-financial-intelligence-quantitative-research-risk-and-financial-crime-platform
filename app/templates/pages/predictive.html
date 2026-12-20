@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_macros.html" import card %}
+{% block content %}
+<div id="sk-status"></div>
+<section class="cardf"><div class="cardf-h"><h2>Train a model</h2><span class="sub">chronological splits with purge gaps, walk-forward validation, naive baselines</span></div><div class="cardf-b">
+<form id="train-form" class="form-grid"><div><label for="t-task">Task</label><select id="t-task" class="form-select form-select-sm" ></select></div><div><label for="t-alg">Algorithm</label><select id="t-alg" class="form-select form-select-sm" ></select></div><div id="t-sym-wrap"><label for="t-sym">Instrument</label><select id="t-sym" class="form-select form-select-sm"></select></div><div id="t-ds-wrap" class="hidden"><label for="t-ds">Dataset</label><select id="t-ds" class="form-select form-select-sm"></select></div><div id="t-h-wrap"><label for="t-h">Horizon (trading days)</label><input id="t-h" type="number" value="5" min="1" max="126" class="form-control form-control-sm"></div><div><button class="btn btn-primary btn-sm" type="submit" id="t-run">Train</button></div></form><div class="small-note mt-2" id="train-status"></div></div></section>
+{{ card('registry', 'Model registry', 'all metrics computed on held-out data by FinE AI') }}
+<div id="detail" class="hidden"><section class="cardf detail-panel"><div class="cardf-h"><h2 id="d-title">Model</h2><div class="actions" id="d-actions"></div></div><div class="cardf-b" id="d-card"></div></section>
+<div class="grid g2">{{ card('dm', 'Held-out metrics vs baselines') }}{{ card('dimp', 'Feature importance', '', chart=True) }}</div>
+<div class="grid g2">{{ card('dwf', 'Walk-forward validation') }}{{ card('dx', 'Diagnostics', '', chart=True) }}</div>
+<div class="grid g2">{{ card('dpred', 'Predictions') }}{{ card('ddrift', 'Feature drift (Population Stability Index)') }}</div></div>
+{{ card('monitor', 'Live monitoring', 'matured predictions compared with realised outcomes') }}
+{% endblock %}

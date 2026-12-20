@@ -1,0 +1,16 @@
+# =====================================================================
+# FinE AI - deployment extras (multi-user / PostgreSQL deployments)
+#   python -m pip install --only-binary=:all: -r requirements-production.txt
+#
+# Verification status (2026-12-18, Windows 11, CPython 3.14.6):
+#   * psycopg[binary] 3.3.10 - wheel installed, driver imported, SQLAlchemy
+#     "postgresql+psycopg" dialect resolved. NOT tested against a live
+#     PostgreSQL server (none available on the build machine).
+#   * waitress (in core) is the verified Windows WSGI server.
+#   * gunicorn is Linux/macOS-only (it does not run on Windows) and is
+#     therefore listed for Linux deployments but was NOT executed here.
+# =====================================================================
+-r requirements-core.txt
+psycopg[binary]==3.3.10
+psycopg-binary==3.3.10
+gunicorn==27.0.1; sys_platform != "win32"

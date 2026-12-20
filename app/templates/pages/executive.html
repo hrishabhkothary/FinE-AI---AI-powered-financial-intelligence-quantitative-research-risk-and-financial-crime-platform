@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_macros.html" import card %}
+{% block content %}
+<div class="toolbar"><label class="small-note" for="pf">Portfolio</label><select id="pf" class="form-select form-select-sm" style="width:auto;min-width:230px"></select><span class="small-note" id="asof"></span></div>
+<div class="tiles" id="kpis"></div>
+{{ card('market', 'Markets', 'Latest stored end-of-day closes - not real-time') }}
+<div class="grid g-2-1">{{ card('perf', 'Portfolio vs benchmark', 'Growth of 100, time-weighted, last 12 months', chart=True) }}{{ card('alloc', 'Allocation', 'by asset class', chart=True) }}</div>
+<div class="grid g-2-1">{{ card('dd', 'Portfolio drawdown', 'decline from running peak', chart=True, size='sm') }}{{ card('macro', 'Macro-economic indicators', 'official sources') }}</div>
+<div class="grid g2">{{ card('signals', 'Quantitative trading signals', 'reference strategies after the latest close - no orders are placed') }}{{ card('preds', 'Predictive indicators', 'latest stored model outputs') }}</div>
+<div class="grid g3">{{ card('fraud', 'Fraud alerts', 'open alerts by priority', chart=True, size='sm') }}{{ card('aml', 'AML alerts', 'alerts by rule', chart=True, size='sm') }}{{ card('cases', 'Investigations', 'case workload') }}</div>
+<div class="grid g2">{{ card('models', 'Model performance', 'active models - held-out metrics') }}{{ card('fresh', 'Data-source freshness', 'last successful update per source') }}</div>
+{% endblock %}

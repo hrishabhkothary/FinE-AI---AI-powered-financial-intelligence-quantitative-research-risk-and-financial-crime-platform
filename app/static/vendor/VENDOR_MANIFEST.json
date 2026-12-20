@@ -1,0 +1,26 @@
+[
+  {
+    "package": "bootstrap",
+    "version": "5.3.9",
+    "file": "/dist/css/bootstrap.min.css",
+    "bytes": 232360,
+    "sha256_b64": "nKrJd6CvDCIpq9OX7uM0WJnEAg2ioaC3EcHMVD/jcZ0=",
+    "verified_against_jsdelivr": true
+  },
+  {
+    "package": "bootstrap",
+    "version": "5.3.9",
+    "file": "/dist/js/bootstrap.bundle.min.js",
+    "bytes": 80669,
+    "sha256_b64": "StKtMKffH6CmFcTP6xrv++kgGajf8CYsmUZKy9Vtylw=",
+    "verified_against_jsdelivr": true
+  },
+  {
+    "package": "chart.js",
+    "version": "4.6.3",
+    "file": "/dist/chart.umd.min.js",
+    "bytes": 222343,
+    "sha256_b64": "qnKBpGsr7nLVfYf3EP99TghbbERoGw63lVbdJRPJbqg=",
+    "verified_against_jsdelivr": true
+  }
+]

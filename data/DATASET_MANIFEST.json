@@ -1,0 +1,178 @@
+{
+  "description": "Datasets shipped with or loadable by FinE AI. Only files listed under 'bundled' are inside the package.",
+  "bundled": [
+    {
+      "path": "data/demo/uci_german_credit/ATTRIBUTION.md",
+      "bytes": 1397,
+      "sha256": "5210a8756b1a8c440375fddcd83c3f28886754e06b50dfffa98a769250045eda"
+    },
+    {
+      "path": "data/demo/uci_german_credit/german.data",
+      "bytes": 79793,
+      "sha256": "b21f3d81db8071257d5ff1deaeba1fd4303b62712e6fcc9715c7a86202cb5871"
+    },
+    {
+      "path": "data/demo/uci_german_credit/german.doc",
+      "bytes": 4679,
+      "sha256": "69b92cb551111bc37098698288849c96f0fd87ce81a2e54451ff39aa1e53fe49"
+    }
+  ],
+  "bundled_licence": {
+    "data/demo/uci_german_credit": "CC BY 4.0 - Hofmann (1994), UCI ML Repository, doi:10.24432/C5NC77"
+  },
+  "loaded_at_runtime": [
+    {
+      "key": "eodhd",
+      "name": "EODHD end-of-day prices",
+      "nature": "genuine_public",
+      "url": "https://eodhd.com/financial-apis/api-for-historical-data-and-volumes",
+      "licence": "Provider terms of service. The provider documents a public 'demo' token for AAPL.US, TSLA.US, VTI.US, AMZN.US, BTC-USD.CC and EURUSD.FOREX. Data is fetched at runtime and never redistributed by FinE AI.",
+      "access": "REST API (JSON); EODHD_API_KEY optional (demo token otherwise)"
+    },
+    {
+      "key": "tiingo",
+      "name": "Tiingo end-of-day prices",
+      "nature": "licensed_external",
+      "url": "https://www.tiingo.com/documentation/end-of-day",
+      "licence": "Tiingo terms of use; requires your own (free tier available) API key.",
+      "access": "REST API (JSON)"
+    },
+    {
+      "key": "alphavantage",
+      "name": "Alpha Vantage daily prices",
+      "nature": "licensed_external",
+      "url": "https://www.alphavantage.co/documentation/",
+      "licence": "Alpha Vantage terms of service; your own API key required.",
+      "access": "REST API (JSON)"
+    },
+    {
+      "key": "cboe",
+      "name": "Cboe VIX index history",
+      "nature": "genuine_public",
+      "url": "https://www.cboe.com/tradable_products/vix/vix_historical_data/",
+      "licence": "Cboe website terms of use - informational use; fetched at runtime, not redistributed.",
+      "access": "Official CSV download (no key)"
+    },
+    {
+      "key": "datahub_oil",
+      "name": "EIA crude oil spot prices",
+      "nature": "genuine_public",
+      "url": "https://github.com/datasets/oil-prices",
+      "licence": "EIA data is U.S. public domain; package licensed ODC-PDDL-1.0.",
+      "access": "CSV over HTTPS (no key)"
+    },
+    {
+      "key": "fred",
+      "name": "FRED economic & market series",
+      "nature": "genuine_public",
+      "url": "https://fred.stlouisfed.org/docs/api/fred/",
+      "licence": "FRED terms of use; copyright varies by series (S&P, Dow Jones, Nasdaq and Cboe series may not be redistributed).",
+      "access": "REST API with free key, or keyless CSV endpoint"
+    },
+    {
+      "key": "us_treasury",
+      "name": "U.S. Treasury par yield curve",
+      "nature": "genuine_public",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
+      "licence": "U.S. government work - public domain.",
+      "access": "Official CSV (no key)"
+    },
+    {
+      "key": "fed_h10",
+      "name": "Federal Reserve H.10 FX rates",
+      "nature": "genuine_public",
+      "url": "https://www.federalreserve.gov/releases/h10/",
+      "licence": "U.S. government work - public domain.",
+      "access": "Data Download Program CSV (no key)"
+    },
+    {
+      "key": "bls",
+      "name": "BLS CPI, unemployment and payrolls",
+      "nature": "genuine_public",
+      "url": "https://www.bls.gov/developers/",
+      "licence": "U.S. government work - public domain.",
+      "access": "BLS Public Data API v1 (no key)"
+    },
+    {
+      "key": "world_bank",
+      "name": "World Bank GDP growth",
+      "nature": "genuine_public",
+      "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+      "licence": "CC BY 4.0",
+      "access": "Indicators API v2 (no key)"
+    },
+    {
+      "key": "sec_edgar",
+      "name": "SEC EDGAR XBRL company facts",
+      "nature": "genuine_public",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "licence": "U.S. government data; SEC fair-access policy applies (declare a User-Agent, <=10 requests/second).",
+      "access": "data.sec.gov JSON APIs (no key; set SEC_USER_AGENT)"
+    },
+    {
+      "key": "ofac_sdn",
+      "name": "OFAC SDN list",
+      "nature": "genuine_public",
+      "url": "https://ofac.treasury.gov/specially-designated-nationals-and-blocked-persons-list-sdn-human-readable-lists",
+      "licence": "U.S. government work - public domain.",
+      "access": "Sanctions List Service CSV exports (no key)"
+    },
+    {
+      "key": "openml_creditcard",
+      "name": "ULB credit-card fraud (OpenML 1597)",
+      "nature": "genuine_public",
+      "url": "https://www.openml.org/d/1597",
+      "licence": "Listed as 'Public' on OpenML. Cite Dal Pozzolo et al., IEEE CIDM 2015.",
+      "access": "Download on request (~151 MB ARFF, MD5 verified); never bundled"
+    },
+    {
+      "key": "synthetic_aml",
+      "name": "FinE AI synthetic transactions",
+      "nature": "synthetic",
+      "url": null,
+      "licence": "Generated locally - no third-party rights.",
+      "access": "Generated by setup (fixed random seed; dates end on the day setup runs)"
+    },
+    {
+      "key": "synthetic_market",
+      "name": "Offline synthetic price series",
+      "nature": "synthetic",
+      "url": null,
+      "licence": "Generated locally.",
+      "access": "Generated"
+    },
+    {
+      "key": "user_prices",
+      "name": "User-uploaded price data",
+      "nature": "user_provided",
+      "url": null,
+      "licence": "User's responsibility.",
+      "access": "CSV upload"
+    },
+    {
+      "key": "user_transactions",
+      "name": "User-uploaded transactions",
+      "nature": "user_provided",
+      "url": null,
+      "licence": "User's responsibility.",
+      "access": "CSV upload"
+    },
+    {
+      "key": "ibm_amlworld",
+      "name": "IBM AMLworld transactions (Kaggle)",
+      "nature": "synthetic",
+      "url": "https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml",
+      "licence": "As stated on the Kaggle page - verify before use. Not bundled; download manually and import.",
+      "access": "Manual Kaggle download + CSV import (format 'ibm_amlworld')"
+    },
+    {
+      "key": "paysim",
+      "name": "PaySim mobile-money simulation (Kaggle)",
+      "nature": "synthetic",
+      "url": "https://www.kaggle.com/datasets/ealaxi/paysim1",
+      "licence": "As stated on the Kaggle page - verify before use. Not bundled; download manually and import.",
+      "access": "Manual Kaggle download + CSV import (format 'paysim')"
+    }
+  ],
+  "never_bundled_reason": "Provider terms do not grant redistribution rights, or the data is generated locally."
+}

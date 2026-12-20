@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% from "_macros.html" import card %}
+{% block content %}
+<ul class="nav nav-tabs mb-3" role="tablist">
+<li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t-market" type="button" role="tab">Market risk</button></li>
+<li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-stress" type="button" role="tab">Stress testing</button></li>
+<li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-credit" type="button" role="tab" id="tab-credit">Credit risk</button></li>
+<li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-reports" type="button" role="tab" id="tab-reports">Stored risk reports</button></li></ul>
+<div class="tab-content">
+<div class="tab-pane fade show active" id="t-market" role="tabpanel"><form class="toolbar" id="risk-form"><select id="pf" class="form-select form-select-sm" style="width:auto;min-width:220px" aria-label="Portfolio"></select>
+<label class="small-note" for="r-conf">Confidence</label><select id="r-conf" class="form-select form-select-sm" style="width:auto"><option value="0.95">95%</option><option value="0.99">99%</option><option value="0.975">97.5%</option><option value="0.9">90%</option></select>
+<label class="small-note" for="r-h">Horizon (days)</label><input id="r-h" type="number" value="1" min="1" max="20" class="form-control form-control-sm" style="width:80px">
+<label class="small-note" for="r-lb">Lookback</label><input id="r-lb" type="number" value="252" min="60" max="2000" class="form-control form-control-sm" style="width:90px">
+<label class="small-note" for="r-sims">MC sims</label><input id="r-sims" type="number" value="10000" min="1000" max="100000" step="1000" class="form-control form-control-sm" style="width:100px">
+<button class="btn btn-primary btn-sm" type="submit" id="r-run">Compute</button><button class="btn btn-outline-primary btn-sm" type="button" id="r-report">Generate stored report</button><span id="r-export"></span></form>
+<div class="tiles" id="kpis"></div>
+<div class="grid g-2-1">{{ card('var', 'Value at Risk and Expected Shortfall', 'positive values are losses') }}{{ card('vbt', 'VaR back-test', 'rolling historical VaR exceptions') }}</div>
+<div class="grid g2">{{ card('mc', 'Monte Carlo distribution of portfolio returns', 'tail beyond VaR highlighted', chart=True) }}{{ card('rc', 'Risk contributions', 'share of portfolio volatility', chart=True) }}</div>
+<div class="grid g2">{{ card('rctbl', 'Contribution detail') }}{{ card('corr', 'Correlation matrix') }}</div>
+{{ card('assume', 'Assumptions and data freshness') }}</div>
+<div class="tab-pane fade" id="t-stress" role="tabpanel"><section class="cardf"><div class="cardf-h"><h2>Scenarios</h2><span class="sub">instantaneous shocks applied to the selected portfolio</span></div><div class="cardf-b">
+<div class="check-list mb-3" id="sc-list"></div><div class="small-note mb-1">Custom shock (optional): instrument and % move</div>
+<div class="form-grid"><div><label for="cs-sym">Instrument</label><select id="cs-sym" class="form-select form-select-sm" ></select></div><div><label for="cs-shock">Shock %</label><input id="cs-shock" type="number" value="-15" class="form-control form-control-sm" step="0.5"></div><div><button class="btn btn-outline-secondary btn-sm" type="button" id="cs-add">Add custom shock</button></div></div><div class="small-note mt-1" id="cs-list"></div>
+<button class="btn btn-primary btn-sm mt-3" type="button" id="sc-run">Run stress test</button></div></section>
+<div class="grid g-2-1">{{ card('sres', 'Scenario P&L', '', chart=True) }}{{ card('sassume', 'Assumptions') }}</div>{{ card('sdetail', 'Position-level impact', 'select a scenario row above') }}</div>
+<div class="tab-pane fade" id="t-credit" role="tabpanel"><div class="tiles" id="ckpis"></div>
+<div class="grid g-2-1">{{ card('cgrade', 'Expected credit loss by internal grade', '', chart=True) }}{{ card('cmodel', 'PD model', 'held-out evaluation') }}</div>
+<div class="grid g2">{{ card('cgtbl', 'Calibration by grade', 'average predicted PD vs observed default rate') }}{{ card('ctop', 'Largest expected losses') }}</div>
+<section class="cardf"><div class="cardf-h"><h2>Re-train the PD model</h2><span class="sub">requires ml:train</span></div><div class="cardf-b"><form id="cr-form" class="form-grid"><div><label for="cr-alg">Algorithm</label><select id="cr-alg" class="form-select form-select-sm"><option value="logistic">Logistic regression</option><option value="gradient_boosting">Gradient boosting</option><option value="random_forest">Random forest</option></select></div><div><label for="cr-lgd">LGD %</label><input id="cr-lgd" type="number" value="45" class="form-control form-control-sm" min="1" max="100"></div><div><label for="cr-ccf">CCF %</label><input id="cr-ccf" type="number" value="100" class="form-control form-control-sm" min="1" max="150"></div><div><button class="btn btn-primary btn-sm" type="submit">Train and re-score</button></div></form></div></section></div>
+<div class="tab-pane fade" id="t-reports" role="tabpanel">{{ card('reports', 'Stored risk reports') }}<div id="rep-detail"></div></div></div>
+{% endblock %}

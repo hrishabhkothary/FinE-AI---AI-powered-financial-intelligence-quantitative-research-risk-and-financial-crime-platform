@@ -1,0 +1,8 @@
+[run]
+source = app
+omit =
+    app/static/*
+    app/templates/*
+
+[report]
+skip_empty = True
