@@ -8,7 +8,7 @@ venv/
 htmlcov/
 *.egg-info/
 
-# Secrets and local runtime state (never commit)
+# Secrets and local runtime state (didn't commit - confidential)
 .env
 instance/
 *.db
@@ -22,7 +22,7 @@ reports/*
 /dist/
 /build/
 
-# Raw / downloaded datasets (licences may forbid redistribution)
+# Raw / downloaded datasets (licences may forbid redistribution so kept isolated)
 data/raw/
 data/processed/*
 !data/processed/.gitkeep
